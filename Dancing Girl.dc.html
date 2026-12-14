@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Dancing Girl Synth — ₹11,000 | SCULPTURE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased}
+body{background:#fff;color:#1A1F9C;font-family:'Archivo',system-ui,sans-serif}
+a{color:#1A1F9C;text-decoration:none}
+a:hover{color:#0E1266}
+img{display:block;max-width:100%}
+::selection{background:#1A1F9C;color:#fff}
+</style>
+</helmet>
+
+<div style="padding:0 24px;background:#fff">
+  <header style="position:sticky;top:0;z-index:50;background:#fff;padding-top:20px">
+    <div style="display:flex;flex-wrap:wrap;border-top:1px solid #1A1F9C;border-bottom:1px solid #1A1F9C">
+      <a href="Home.dc.html" style="flex:1 1 360px;padding:18px 22px 14px;font-family:'Marcellus',serif;font-size:clamp(40px,5.4vw,76px);line-height:1;letter-spacing:-0.01em;color:#1A1F9C">SCULPTURE</a>
+      <div style="display:flex;align-items:center;gap:48px;padding:0 28px;border-left:1px solid #1A1F9C;flex:0 0 auto">
+        <a href="Home.dc.html#about" style="font-size:20px;letter-spacing:0.02em">ABOUT</a>
+        <a href="Home.dc.html#contact" style="font-size:20px;letter-spacing:0.02em">CONTACT</a>
+      </div>
+    </div>
+    <nav style="display:flex;flex-wrap:wrap;gap:8px 56px;padding:20px 38px;border-bottom:1px solid #1A1F9C">
+      <a href="Home.dc.html#instruments" style="font-size:20px;letter-spacing:0.02em">INSTRUMENTS</a>
+      <a href="Dancing%20Girl.dc.html" style="font-size:20px;letter-spacing:0.02em;border-bottom:1.5px solid #1A1F9C">DANCING GIRL</a>
+      <a href="Dancing%20Girl%20Kit.dc.html" style="font-size:20px;letter-spacing:0.02em">DANCING GIRL KIT</a>
+      <a href="House%20of%20Leaves.dc.html" style="font-size:20px;letter-spacing:0.02em">HOUSE OF LEAVES</a>
+      <a href="https://www.theisro.org" style="font-size:20px;letter-spacing:0.02em">THEISRO</a>
+    </nav>
+  </header>
+
+  <div style="display:flex;gap:12px;padding:18px 14px;font-size:15px;letter-spacing:0.04em">
+    <a href="Home.dc.html">HOME</a><span>/</span><a href="Home.dc.html#instruments">INSTRUMENTS</a><span>/</span><span>DANCING GIRL</span>
+  </div>
+
+  <section data-screen-label="Product" style="display:flex;flex-wrap:wrap;align-items:flex-start;border-top:1px solid #1A1F9C;border-bottom:1px solid #1A1F9C">
+    <div style="flex:1.5 1 520px;min-width:0;display:flex;flex-direction:column;gap:14px;padding:14px 14px 14px 0">
+      <div style="aspect-ratio:16/10;overflow:hidden;background:#e7e5e2">
+        <img src="{{ mainImg }}" alt="{{ mainAlt }}" style="width:100%;height:100%;object-fit:cover">
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px">
+        <sc-for list="{{ thumbs }}" as="t" hint-placeholder-count="4">
+          <button onClick="{{ t.pick }}" aria-label="{{ t.alt }}" style="padding:0;border:none;outline:{{ t.outline }};outline-offset:3px;background:#e7e5e2;aspect-ratio:1;overflow:hidden;cursor:pointer">
+            <img src="{{ t.src }}" alt="" style="width:100%;height:100%;object-fit:cover;opacity:{{ t.opacity }}">
+          </button>
+        </sc-for>
+      </div>
+    </div>
+    <div style="flex:1 1 380px;align-self:stretch;border-left:1px solid #1A1F9C;padding:44px clamp(24px,3vw,48px) 48px">
+      <div style="position:sticky;top:220px;display:flex;flex-direction:column;gap:32px">
+        <span style="font-size:16px;letter-spacing:0.04em">SYNTH · ASSEMBLED</span>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <h1 style="font-family:'Marcellus',serif;font-weight:400;font-size:clamp(44px,4.4vw,68px);line-height:1">DANCING GIRL</h1>
+          <span style="font-size:26px">₹11,000</span>
+        </div>
+        <p style="font-size:20px;line-height:1.6;text-wrap:pretty;max-width:38ch">Your first synth. Built as an entry point with one oscillator, a filter, and an ADSR envelope; the three ingredients every synth patch is made of.</p>
+        <div style="display:flex;flex-direction:column;border-top:1px solid #1A1F9C">
+          <div style="display:flex;justify-content:space-between;gap:24px;padding:14px 0;border-bottom:1px solid #1A1F9C;font-size:17px"><span style="letter-spacing:0.04em">OSCILLATOR</span><span>1</span></div>
+          <div style="display:flex;justify-content:space-between;gap:24px;padding:14px 0;border-bottom:1px solid #1A1F9C;font-size:17px"><span style="letter-spacing:0.04em">FILTER</span><span>1</span></div>
+          <div style="display:flex;justify-content:space-between;gap:24px;padding:14px 0;border-bottom:1px solid #1A1F9C;font-size:17px"><span style="letter-spacing:0.04em">ENVELOPE</span><span>ADSR</span></div>
+          <div style="display:flex;justify-content:space-between;gap:24px;padding:14px 0;border-bottom:1px solid #1A1F9C;font-size:17px"><span style="letter-spacing:0.04em">CONTROLS</span><span style="text-align:right">Pitch, Filter, Tone, Volume, Trigger</span></div>
+        </div>
+        <a href="mailto:sculpture@theisro.org?subject=Dancing%20Girl" style="display:flex;align-items:center;justify-content:center;height:60px;background:#1A1F9C;color:#fff;font-size:18px;letter-spacing:0.04em" style-hover="background:#0E1266">EMAIL TO ORDER</a>
+        <span style="font-size:16px;line-height:1.5">Made in small batches in Bangalore. Questions? <a href="Home.dc.html#contact" style="border-bottom:1px solid #1A1F9C">Get in touch</a></span>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="Gallery" style="display:flex;flex-wrap:wrap;gap:14px;padding:14px 0;border-bottom:1px solid #1A1F9C">
+    <div style="flex:1.4 1 480px;min-height:420px;position:relative;overflow:hidden;background:#e7e5e2">
+      <img src="photos/white.jpg" alt="Dancing Girl in a white enclosure, front view" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" loading="lazy">
+    </div>
+    <div style="flex:1 1 360px;aspect-ratio:1;position:relative;overflow:hidden;background:#e7e5e2">
+      <img src="photos/blue-white-red.jpg" alt="Blue, white and red Dancing Girl synths grouped together" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" loading="lazy">
+    </div>
+  </section>
+
+  <section data-screen-label="Related" style="display:flex;flex-wrap:wrap;align-items:center;border-bottom:1px solid #1A1F9C;margin-top:96px;border-top:1px solid #1A1F9C">
+    <div style="flex:1 1 380px;display:flex;flex-direction:column;gap:24px;padding:48px 14px">
+      <span style="font-size:16px;letter-spacing:0.04em">BUILD IT YOURSELF</span>
+      <h2 style="font-family:'Marcellus',serif;font-weight:400;font-size:clamp(36px,3.6vw,56px);line-height:1.05">DANCING GIRL KIT</h2>
+      <p style="font-size:20px;line-height:1.6;max-width:36ch">The same circuit as a bare PCB with instructions. ₹6,000.</p>
+      <a href="Dancing%20Girl%20Kit.dc.html" style="align-self:flex-start;font-size:18px;letter-spacing:0.02em;padding-bottom:4px;border-bottom:1.5px solid #1A1F9C">VIEW KIT</a>
+    </div>
+    <a href="Dancing%20Girl%20Kit.dc.html" style="flex:1.3 1 420px;aspect-ratio:16/10;overflow:hidden;border-left:1px solid #1A1F9C;background:#e7e5e2">
+      <img src="photos/kit(1).jpg" alt="Dancing Girl Kit" style="width:100%;height:100%;object-fit:cover" loading="lazy">
+    </a>
+  </section>
+
+  <footer style="margin-top:96px;border-top:1px solid #1A1F9C;padding-bottom:24px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:40px;padding:56px 14px">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <span style="font-family:'Marcellus',serif;font-size:40px;line-height:1">SCULPTURE</span>
+        <span style="font-size:18px;line-height:1.5">Electronic instruments.<br>Handmade in Bangalore.</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:18px">
+        <span style="letter-spacing:0.04em;margin-bottom:6px">MENU</span>
+        <a href="Home.dc.html#instruments">Instruments</a><a href="Home.dc.html#about">About</a><a href="Home.dc.html#contact">Contact</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:18px">
+        <span style="letter-spacing:0.04em;margin-bottom:6px">ELSEWHERE</span>
+        <a href="https://www.theisro.org">theisro.org</a><a href="https://instagram.com/theisro">Instagram</a><a href="https://soundcloud.com/theisro">SoundCloud</a>
+      </div>
+    </div>
+    <div style="border-top:1px solid #1A1F9C;padding:18px 14px 0;font-size:15px;letter-spacing:0.04em">© SCULPTURE · A THEISRO PROJECT</div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { i: 0 };
+  images = [
+    { src: 'photos/blue.jpg', alt: 'Dancing Girl in a blue enclosure' },
+    { src: 'photos/white-topview.jpg', alt: 'Dancing Girl in white, top view' },
+    { src: 'photos/red.jpg', alt: 'Dancing Girl in a red enclosure' },
+    { src: 'photos/blue-white-red.jpg', alt: 'Dancing Girl in blue, front view' }
+  ];
+  renderVals() {
+    const cur = this.images[this.state.i];
+    return {
+      mainImg: cur.src, mainAlt: cur.alt,
+      thumbs: this.images.map((im, i) => ({
+        ...im,
+        outline: i === this.state.i ? '1.5px solid #1A1F9C' : 'none',
+        opacity: i === this.state.i ? 1 : 0.75,
+        pick: () => this.setState({ i })
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>SCULPTURE — Handmade Electronic Instruments, Bangalore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+body{background:#ffff;color:#1A1F9C;font-family:'Archivo',system-ui,sans-serif}
+a{color:#1A1F9C;text-decoration:none}
+a:hover{color:#0E1266}
+img{display:block;max-width:100%}
+::selection{background:#1A1F9C;color:#fff}
+input,textarea,button{font-family:inherit}
+</style>
+</helmet>
+
+<div id="top" style="padding:0 24px;background:#ffff">
+  <header style="position:sticky;top:0;z-index:50;background:#ffff;padding-top:20px">
+    <div style="display:flex;flex-wrap:wrap;border-top:1px solid #1A1F9C;border-bottom:1px solid #1A1F9C">
+      <a href="Home.dc.html" style="flex:1 1 360px;padding:18px 22px 14px;font-family:'Marcellus',serif;font-size:clamp(40px,5.4vw,76px);line-height:1;letter-spacing:-0.01em;color:#1A1F9C">SCULPTURE</a>
+      <div style="display:flex;align-items:center;gap:48px;padding:0 28px;border-left:1px solid #1A1F9C;flex:0 0 auto">
+        <a href="#about" style="font-size:20px;letter-spacing:0.02em" style-hover="color:#0E1266">ABOUT</a>
+        <a href="#contact" style="font-size:20px;letter-spacing:0.02em">CONTACT</a>
+      </div>
+    </div>
+    <nav style="display:flex;flex-wrap:wrap;gap:8px 56px;padding:20px 38px;border-bottom:1px solid #1A1F9C">
+      <a href="#instruments" style="font-size:20px;letter-spacing:0.02em">INSTRUMENTS</a>
+      <a href="Dancing%20Girl.dc.html" style="font-size:20px;letter-spacing:0.02em">DANCING GIRL</a>
+      <a href="Dancing%20Girl%20Kit.dc.html" style="font-size:20px;letter-spacing:0.02em">DANCING GIRL KIT</a>
+      <a href="House%20of%20Leaves.dc.html" style="font-size:20px;letter-spacing:0.02em">HOUSE OF LEAVES</a>
+      <a href="https://www.theisro.org" style="font-size:20px;letter-spacing:0.02em">THEISRO</a>
+    </nav>
+  </header>
+
+  <section data-screen-label="Hero" style="display:flex;flex-wrap:wrap;min-height:min(86vh,880px)">
+    <div style="position:relative;flex:1.6 1 520px;min-height:560px;overflow:hidden;background:#1a1a1a">
+      <img src="photos/house-of-leaves-touchpad.jpg" alt="House of Leaves touchpads close-up" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%">
+      <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,8,30,0.78) 0%,rgba(10,8,30,0.5) 42%,rgba(10,8,30,0) 75%)"></div>
+      <div style="position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;padding:72px clamp(28px,7vw,120px);color:#fff;gap:48px">
+        <h1 style="font-weight:400;line-height:1.02">
+          <span style="display:block;font-family:'Marcellus',serif;font-size:clamp(40px,4.6vw,72px)">ELECTRONIC<br>INSTRUMENTS</span>
+          <span style="display:block;font-family:'Archivo',sans-serif;font-size:clamp(34px,4vw,64px);padding-left:clamp(40px,5vw,90px);margin-top:6px;letter-spacing:-0.01em">MADE BY HAND</span>
+        </h1>
+        <p style="font-size:clamp(18px,1.5vw,24px);line-height:1.55;max-width:26ch;text-wrap:pretty">Synths and DIY kits, designed, built and screen‑printed in small batches in Bangalore.</p>
+        <a href="#instruments" style="align-self:flex-start;color:#fff;font-size:22px;letter-spacing:0.02em;padding-bottom:6px;border-bottom:1.5px solid #fff">SHOP INSTRUMENTS</a>
+      </div>
+    </div>
+    <sc-if value="{{ showDiptych }}" hint-placeholder-val="{{ true }}">
+      <div style="flex:1 1 340px;min-height:560px;position:relative;overflow:hidden;background:#ddd">
+        <img src="photos/kit-closeup.jpg" alt="Dancing Girl Kit" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+      </div>
+    </sc-if>
+  </section>
+
+  <section id="instruments" data-screen-label="Instruments" style="scroll-margin-top:190px;padding-top:96px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap;padding:0 14px 20px;border-bottom:1px solid #1A1F9C">
+      <h2 style="font-family:'Marcellus',serif;font-weight:400;font-size:clamp(36px,3.6vw,56px);line-height:1">INSTRUMENTS</h2>
+      <span style="font-size:18px;letter-spacing:0.02em">MADE TO ORDER · SHIPS FROM BANGALORE</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));border-bottom:1px solid #1A1F9C">
+      <sc-for list="{{ products }}" as="p" hint-placeholder-count="3">
+        <a href="{{ p.href }}" style="display:flex;flex-direction:column;gap:22px;padding:28px 14px 36px;border-left:{{ p.rule }}" style-hover="background:#F4F4FB">
+          <div style="aspect-ratio:4/3;overflow:hidden;background:#e7e5e2">
+            <img src="{{ p.img }}" alt="{{ p.alt }}" style="width:100%;height:100%;object-fit:cover" loading="lazy">
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap">
+            <h3 style="font-family:'Marcellus',serif;font-weight:400;font-size:36px;line-height:1.1">{{ p.name }}</h3>
+            <span style="font-size:22px">{{ p.price }}</span>
+          </div>
+          <p style="font-size:19px;line-height:1.55;max-width:40ch;color:#2B2F7A;text-wrap:pretty">{{ p.blurb }}</p>
+          <span style="align-self:flex-start;font-size:18px;letter-spacing:0.02em;padding-bottom:4px;border-bottom:1.5px solid #1A1F9C">VIEW {{ p.tag }}</span>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="about" data-screen-label="About" style="scroll-margin-top:190px;margin-top:96px;display:flex;flex-wrap:wrap;background:#1A1F9C;color:#fff">
+    <div style="flex:1 1 420px;min-height:520px;position:relative;overflow:hidden">
+      <img src="photos/blue-white-red.jpg" alt="Blue, white and red Dancing Girl synths grouped together" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" loading="lazy">
+    </div>
+    <div style="flex:1 1 440px;display:flex;flex-direction:column;justify-content:center;gap:36px;padding:72px clamp(28px,6vw,96px)">
+      <span style="font-size:18px;letter-spacing:0.04em">ABOUT</span>
+      <p style="font-family:'Marcellus',serif;font-size:clamp(30px,2.8vw,44px);line-height:1.18;text-wrap:pretty">Sculpture is a theisro project. We build electronic instruments and kits in Bangalore.</p>
+      <p style="font-size:20px;line-height:1.6;max-width:42ch;text-wrap:pretty">Everything ships in small batches. Circuits are designed in‑house, enclosures are screen‑printed, and kits ship as PCBs with instructions.</p>
+      <a href="https://www.theisro.org" style="align-self:flex-start;color:#fff;font-size:20px;letter-spacing:0.02em;padding-bottom:4px;border-bottom:1.5px solid #fff">THEISRO.ORG</a>
+    </div>
+  </section>
+
+  <section id="contact" data-screen-label="Contact" style="scroll-margin-top:190px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:48px;padding:112px 14px">
+    <div style="display:flex;flex-direction:column;gap:24px">
+      <h2 style="font-family:'Marcellus',serif;font-weight:400;font-size:clamp(36px,3.6vw,56px);line-height:1">CONTACT</h2>
+      <p style="font-size:20px;line-height:1.6;max-width:32ch">Orders, questions, custom builds. Or write directly to <a href="mailto:sculpture@theisro.org" style="border-bottom:1px solid #1A1F9C">sculpture@theisro.org</a></p>
+    </div>
+    <form action="mailto:sculpture@theisro.org" method="post" enctype="text/plain" style="display:flex;flex-direction:column;gap:32px">
+      <label style="display:flex;flex-direction:column;gap:10px;font-size:16px;letter-spacing:0.04em">NAME
+        <input name="name" required="" style="height:48px;border:none;border-bottom:1px solid #1A1F9C;background:transparent;font-size:20px;color:#0E1266;outline:none" style-focus="border-bottom:2px solid #1A1F9C">
+      </label>
+      <label style="display:flex;flex-direction:column;gap:10px;font-size:16px;letter-spacing:0.04em">EMAIL
+        <input type="email" name="email" required="" style="height:48px;border:none;border-bottom:1px solid #1A1F9C;background:transparent;font-size:20px;color:#0E1266;outline:none" style-focus="border-bottom:2px solid #1A1F9C">
+      </label>
+      <label style="display:flex;flex-direction:column;gap:10px;font-size:16px;letter-spacing:0.04em">MESSAGE
+        <textarea name="message" required="" rows="4" style="border:none;border-bottom:1px solid #1A1F9C;background:transparent;font-size:20px;color:#0E1266;outline:none;resize:vertical;padding-top:8px" style-focus="border-bottom:2px solid #1A1F9C"></textarea>
+      </label>
+      <button type="submit" style="align-self:flex-start;height:56px;padding:0 40px;background:#1A1F9C;color:#fff;border:none;font-size:18px;letter-spacing:0.04em;cursor:pointer" style-hover="background:#0E1266">SEND</button>
+    </form>
+  </section>
+
+  <footer style="border-top:1px solid #1A1F9C;padding-bottom:24px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:40px;padding:56px 14px">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <span style="font-family:'Marcellus',serif;font-size:40px;line-height:1">SCULPTURE</span>
+        <span style="font-size:18px;line-height:1.5">Electronic instruments.<br>Handmade in Bangalore.</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:18px">
+        <span style="letter-spacing:0.04em;margin-bottom:6px">MENU</span>
+        <a href="#instruments">Instruments</a><a href="#about">About</a><a href="#contact">Contact</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:18px">
+        <span style="letter-spacing:0.04em;margin-bottom:6px">ELSEWHERE</span>
+        <a href="https://www.theisro.org">theisro.org</a><a href="https://instagram.com/theisro">Instagram</a><a href="https://soundcloud.com/theisro">SoundCloud</a>
+      </div>
+    </div>
+    <div style="border-top:1px solid #1A1F9C;padding:18px 14px 0;font-size:15px;letter-spacing:0.04em">© SCULPTURE · A THEISRO PROJECT</div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;heroLayout&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;diptych&quot;,&quot;single&quot;],&quot;default&quot;:&quot;diptych&quot;,&quot;tsType&quot;:&quot;'diptych'|'single'&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      showDiptych: (this.props.heroLayout ?? 'diptych') === 'diptych',
+      products: [
+        { href: 'Dancing%20Girl.dc.html', img: 'photos/blue(2).jpg', alt: 'Dancing Girl synth in a blue enclosure, top view', name: 'Dancing Girl', price: '₹11,000', tag: 'SYNTH', rule: 'none',
+          blurb: 'Your first synth. One oscillator, a filter and an ADSR envelope — the three ingredients every patch is made of.' },
+        { href: 'Dancing%20Girl%20Kit.dc.html', img: 'photos/kit(2).jpg', alt: 'Dancing Girl Kit close-up', name: 'Dancing Girl Kit', price: '₹6,000', tag: 'KIT', rule: '1px solid #1A1F9C',
+          blurb: 'The Dancing Girl in DIY format. A bare PCB with instructions — build it once, understand it forever.' },
+        { href: 'House%20of%20Leaves.dc.html', img: 'photos/house-of-leaves-angle.jpg', alt: 'House of Leaves', name: 'House of Leaves', price: '₹17,000', tag: 'HOUSE OF LEAVES', rule: '1px solid #1A1F9C',
+          blurb: 'House of Leaves is an experimental touch instrument inspired by Indian classical music.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
