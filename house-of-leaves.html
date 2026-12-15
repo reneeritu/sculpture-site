@@ -36,7 +36,14 @@
 
   <section class="g16 product">
     <div class="p-photos">
-      <div class="ph p-main"><img src="photos/house-of-leaves-angle.jpg" alt="House of Leaves, angled view"></div>
+      <div class="ph p-main">
+        <img src="photos/house-of-leaves-angle.jpg" alt="House of Leaves, angled view">
+        <div class="p-arrows">
+          <span class="p-count small">1 / 4</span>
+          <button type="button" class="prev" aria-label="Previous photo">←</button>
+          <button type="button" class="next" aria-label="Next photo">→</button>
+        </div>
+      </div>
       <div class="p-thumbs">
           <button type="button" aria-label="House of Leaves, angled view" aria-current="true"><img src="photos/house-of-leaves-angle.jpg" alt=""></button>
           <button type="button" aria-label="House of Leaves, top view" aria-current="false"><img src="photos/house-of-leaves-topview.jpg" alt=""></button>
@@ -130,17 +137,27 @@
 
   </div>
 <script>
-/* product photos: clicking a thumbnail shows it in the big frame */
+/* product photos: thumbnails and arrows (and the arrow keys) change the big photo */
 document.querySelectorAll('.p-photos').forEach(function (box) {
   var main = box.querySelector('.p-main img');
-  box.querySelectorAll('.p-thumbs button').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var img = btn.querySelector('img');
-      main.src = img.src;
-      main.alt = btn.getAttribute('aria-label');
-      box.querySelectorAll('.p-thumbs button').forEach(function (b) { b.setAttribute('aria-current', 'false'); });
-      btn.setAttribute('aria-current', 'true');
-    });
+  var count = box.querySelector('.p-count');
+  var thumbs = Array.prototype.slice.call(box.querySelectorAll('.p-thumbs button'));
+  var current = 0;
+  function show(i) {
+    current = (i + thumbs.length) % thumbs.length;
+    var btn = thumbs[current];
+    main.src = btn.querySelector('img').src;
+    main.alt = btn.getAttribute('aria-label');
+    thumbs.forEach(function (b) { b.setAttribute('aria-current', b === btn ? 'true' : 'false'); });
+    count.textContent = (current + 1) + ' / ' + thumbs.length;
+  }
+  thumbs.forEach(function (btn, i) { btn.addEventListener('click', function () { show(i); }); });
+  box.querySelector('.prev').addEventListener('click', function () { show(current - 1); });
+  box.querySelector('.next').addEventListener('click', function () { show(current + 1); });
+  document.addEventListener('keydown', function (e) {
+    if (e.target.closest && e.target.closest('input, textarea')) return;
+    if (e.key === 'ArrowLeft') show(current - 1);
+    if (e.key === 'ArrowRight') show(current + 1);
   });
 });
 </script>

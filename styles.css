@@ -372,3 +372,18 @@ html{scroll-padding-top:var(--header-h)}
 .ragas-list li{min-width:0}
 @media (max-width:1100px){ .ragas-list .notes{white-space:normal} }
 @media (max-width:560px){ .ragas-list{grid-template-columns:1fr;row-gap:var(--s4)} }
+
+/* =========================================================
+   PRODUCT PAGES: photos stay put while the details scroll
+   ========================================================= */
+.p-main{position:relative}
+.p-arrows{position:absolute;inset:0;pointer-events:none}
+.p-count{position:absolute;top:var(--s2);right:var(--s2);background:#fff;padding:4px 8px}
+.p-arrows button{position:absolute;top:50%;transform:translateY(-50%);pointer-events:auto;width:44px;height:44px;display:grid;place-items:center;background:#fff;color:var(--ink);border:1px solid var(--ink);font-size:20px;line-height:1;cursor:pointer}
+.p-arrows button:hover{background:var(--ink);color:#fff}
+.p-arrows .prev{left:var(--s2)}
+.p-arrows .next{right:var(--s2)}
+@media (min-width:821px){
+  .p-photos{position:sticky;top:var(--header-h);align-self:start}
+  .p-info-inner{position:static}
+}

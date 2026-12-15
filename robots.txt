@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sculpture.theisro.org/sitemap.xml
