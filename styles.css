@@ -1,0 +1,374 @@
+/* =========================================================
+   SCULPTURE — shared styles
+   Grid: 16 columns, 24px gutters, 40px page margins (16px on phones)
+   Spacing scale: 8 · 16 · 24 · 40 · 64 · 104 · 168
+   ========================================================= */
+
+:root{
+  --ink:#1A1F9C;          /* main blue */
+  --ink-dark:#0E1266;     /* hover / pressed */
+  --ink-soft:#2B2F7A;     /* body text on white */
+  --gold:#D8B56A;         /* accent, only on blue blocks */
+  --photo-bg:#e7e5e2;     /* placeholder behind photos */
+  --rule:1px solid var(--ink);
+  --margin:40px;
+  --gutter:24px;
+  --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:64px; --s6:104px; --s7:168px;
+  --header-h:193px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+body{background:#fff;color:var(--ink);font-family:'Archivo',system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--ink-dark)}
+img{display:block;max-width:100%}
+button,input,textarea{font-family:inherit}
+::selection{background:var(--ink);color:#fff}
+
+/* ---------- grid ---------- */
+.page{padding:0 var(--margin)}
+.g16{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));column-gap:var(--gutter)}
+.ph{background:var(--photo-bg);overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- type ---------- */
+.serif{font-family:'Marcellus',serif;font-weight:400}
+.h2{font-family:'Marcellus',serif;font-weight:400;font-size:clamp(36px,3.6vw,56px);line-height:1}
+.label{font-size:15px;letter-spacing:.06em}
+.small{font-size:12px;letter-spacing:.06em}
+.body{font-size:clamp(17px,1.4vw,20px);line-height:1.55;text-wrap:pretty}
+.ulink{display:inline-block;padding-bottom:5px;border-bottom:1.5px solid currentColor}
+
+/* =========================================================
+   HEADER (all pages)
+   ========================================================= */
+.hdr{position:sticky;top:0;z-index:50;background:#fff;padding-top:20px}
+.hdr-top{border-top:var(--rule);border-bottom:var(--rule);align-items:center;min-height:110px}
+.hdr-logo{grid-column:2/10;font-family:'Marcellus',serif;font-size:clamp(40px,5.4vw,76px);line-height:1;letter-spacing:-0.01em;padding:18px 0 14px}
+.hdr-right{grid-column:10/17;align-self:stretch;display:grid;grid-template-columns:subgrid;align-items:center;border-left:var(--rule);margin-left:-12px;padding-left:12px}
+.hdr-right a:nth-child(1){grid-column:2}
+.hdr-right a:nth-child(2){grid-column:4}
+.hdr-right a:nth-child(3){grid-column:6}
+.hdr-link{font-size:clamp(15px,1.4vw,20px);letter-spacing:.02em;white-space:nowrap}
+.hdr-nav{border-bottom:var(--rule);padding:19px 0}
+.hdr-nav a:nth-child(1){grid-column:2/5}
+.hdr-nav a:nth-child(2){grid-column:5/8}
+.hdr-nav a:nth-child(3){grid-column:8/11}
+.hdr-nav a:nth-child(4){grid-column:11/14}
+.hdr-nav a.on span{border-bottom:1.5px solid var(--ink);padding-bottom:2px}
+
+/* =========================================================
+   HOME — HERO (4-photo slide, pauses when hovering an instrument)
+   ========================================================= */
+.hero{position:relative;height:min(78vh,720px);min-height:520px;overflow:hidden;background:#d8d2cc}
+.hero-media{position:absolute;inset:0}
+.hero-track{display:flex;width:500%;height:100%;animation:heroSlide 24s infinite}
+.hero-track img{flex:0 0 20%;width:20%;height:100%;object-fit:cover;object-position:70% 50%}
+.hero-hot{position:absolute;left:46%;right:4%;top:8%;bottom:8%;z-index:1}
+.hero-text{position:absolute;inset:var(--s5) 0;pointer-events:none;z-index:2}
+.hero-text a{pointer-events:auto}
+.hero-copy{grid-column:2/8;display:flex;flex-direction:column;justify-content:space-between}
+.hero-copy h1{font-weight:400;line-height:1.02}
+.hero-copy .l1{display:block;font-family:'Marcellus',serif;font-size:clamp(36px,3.9vw,56px)}
+.hero-copy .l2{display:block;font-family:'Archivo',sans-serif;font-size:clamp(30px,3.3vw,47px);margin-top:var(--s1);letter-spacing:-0.01em}
+.hero-copy p{max-width:26ch;margin-bottom:var(--s3)}
+.hero-cap{padding-top:14px}
+.hero-cap .c1{grid-column:1/2;white-space:nowrap}
+.hero-cap .c2{grid-column:2/12}
+.hero-cap .c3{grid-column:14/17;text-align:right}
+.hero-cap .stack{display:grid}
+.hero-cap .stack>*{grid-area:1/1}
+/* 24s loop, 4 slides × 6s (5s still + 1s slide). Image 5 is a copy of image 1,
+   so the loop restarts on an identical frame and always moves left. */
+@keyframes heroSlide{
+  0%,20.83%{transform:translateX(0);animation-timing-function:cubic-bezier(.65,0,.35,1)}
+  25%,45.83%{transform:translateX(-20%);animation-timing-function:cubic-bezier(.65,0,.35,1)}
+  50%,70.83%{transform:translateX(-40%);animation-timing-function:cubic-bezier(.65,0,.35,1)}
+  75%,95.83%{transform:translateX(-60%);animation-timing-function:cubic-bezier(.65,0,.35,1)}
+  100%{transform:translateX(-80%)}}
+/* captions switch halfway through each slide */
+.cap{animation:24s infinite}
+.cap1{animation-name:cap1}.cap2{animation-name:cap2}.cap3{animation-name:cap3}.cap4{animation-name:cap4}
+@keyframes cap1{0%,22.4%{opacity:1;visibility:visible}23.4%,97.4%{opacity:0;visibility:hidden}98.4%,100%{opacity:1;visibility:visible}}
+@keyframes cap2{0%,22.4%{opacity:0;visibility:hidden}23.4%,47.4%{opacity:1;visibility:visible}48.4%,100%{opacity:0;visibility:hidden}}
+@keyframes cap3{0%,47.4%{opacity:0;visibility:hidden}48.4%,72.4%{opacity:1;visibility:visible}73.4%,100%{opacity:0;visibility:hidden}}
+@keyframes cap4{0%,72.4%{opacity:0;visibility:hidden}73.4%,97.4%{opacity:1;visibility:visible}98.4%,100%{opacity:0;visibility:hidden}}
+.hero-wrap:has(.hero-hot:hover) .hero-track,
+.hero-wrap:has(.hero-hot:hover) .cap{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){
+  .hero-track,.cap{animation:none}
+  .cap{opacity:0;visibility:hidden}.cap1{opacity:1;visibility:visible}}
+
+/* =========================================================
+   HOME — SECTIONS
+   ========================================================= */
+.section{padding-top:var(--s7);scroll-margin-top:var(--header-h)}
+.sec-head{align-items:baseline;padding-bottom:20px;border-bottom:var(--rule)}
+.sec-head .h2{grid-column:2/10}
+.sec-head .meta{grid-column:10/17;text-align:right}
+
+/* Instruments: 6 + 6 + 4 columns. The narrow card's photo stretches to the
+   height of the others, so all three titles line up. */
+.cards{grid-template-rows:auto auto auto 1fr;border-bottom:var(--rule);padding:var(--s4) 0 var(--s5)}
+.card{grid-row:span 4;display:grid;grid-template-rows:subgrid;row-gap:22px;transition:opacity .2s}
+.card:hover{opacity:.85;color:var(--ink)}
+.card:nth-child(1){grid-column:1/7}
+.card:nth-child(2){grid-column:7/13}
+.card:nth-child(3){grid-column:13/17}
+.card .ph{aspect-ratio:4/3}
+.card.narrow .ph{aspect-ratio:auto;height:100%}
+.card-title{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2);flex-wrap:wrap}
+.card-title h3{font-family:'Marcellus',serif;font-weight:400;font-size:36px;line-height:1.1}
+.card-title .price{font-size:22px}
+.card p{font-size:19px;line-height:1.55;max-width:40ch;color:var(--ink-soft)}
+.card .more{align-self:start;justify-self:start;font-size:15px;letter-spacing:.06em;padding-bottom:4px;border-bottom:1.5px solid var(--ink)}
+
+/* About: blue block. Photo 1–8, text from 10. Gold only lives here. */
+.about{margin-top:var(--s7);background:var(--ink);color:#fff;scroll-margin-top:var(--header-h)}
+.about .ph{grid-column:1/9;min-height:520px;background:#11157a}
+.about-text{grid-column:10/16;display:flex;flex-direction:column;justify-content:center;gap:var(--s4);padding:var(--s6) 0}
+.about-text .label{color:var(--gold)}
+.about-text .lead{font-family:'Marcellus',serif;font-size:clamp(30px,2.8vw,44px);line-height:1.18;text-wrap:pretty}
+.about-text .body{max-width:42ch}
+.about-text a{align-self:flex-start;color:var(--gold)}
+.about-text a:hover{color:#fff}
+
+/* Contact: heading from 2, form 9–15 */
+.contact{padding:var(--s7) 0;row-gap:var(--s4);scroll-margin-top:var(--header-h)}
+.contact-intro{grid-column:2/8;display:flex;flex-direction:column;gap:var(--s3)}
+.contact-intro .body{max-width:32ch}
+.contact-intro .body a{border-bottom:1px solid var(--ink)}
+.form{grid-column:9/16;display:flex;flex-direction:column;gap:var(--s4)}
+.form label{display:flex;flex-direction:column;gap:10px;font-size:15px;letter-spacing:.06em}
+.form input,.form textarea{border:none;border-bottom:var(--rule);background:transparent;font-size:20px;color:var(--ink-dark);outline:none;padding:var(--s1) 0}
+.form input{height:48px}
+.form textarea{resize:vertical}
+.form input:focus,.form textarea:focus{border-bottom:2px solid var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 var(--s4);background:var(--ink);color:#fff;border:none;font-size:15px;letter-spacing:.06em;cursor:pointer}
+.btn:hover{background:var(--ink-dark);color:#fff}
+.form .btn{align-self:flex-start}
+
+/* =========================================================
+   FOOTER (all pages): 2–8 / 9–12 / 13–16
+   ========================================================= */
+.footer{border-top:var(--rule);padding-bottom:var(--s3)}
+.foot-cols{padding:var(--s5) 0;row-gap:var(--s4)}
+.foot-brand{grid-column:2/9;display:flex;flex-direction:column;gap:14px}
+.foot-brand .serif{font-size:40px;line-height:1}
+.foot-brand span:last-child{font-size:18px;line-height:1.5}
+.foot-col{display:flex;flex-direction:column;gap:10px;font-size:18px}
+.foot-col:nth-child(2){grid-column:9/13}
+.foot-col:nth-child(3){grid-column:13/17}
+.foot-col .label{margin-bottom:6px}
+.foot-copy{border-top:var(--rule);padding-top:18px}
+.foot-copy span{grid-column:2/17}
+
+/* =========================================================
+   PRODUCT PAGES
+   ========================================================= */
+.crumbs{padding:18px 0}
+.crumbs p{grid-column:2/17;display:flex;gap:12px}
+
+/* photos 1–10 | rule in the gutter | details 12–16 */
+.product{border-top:var(--rule);border-bottom:var(--rule);align-items:start}
+.p-photos{grid-column:1/11;display:flex;flex-direction:column;gap:var(--s2);padding:var(--s2) 0}
+.p-main{aspect-ratio:16/10}
+.p-thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2)}
+.p-thumbs button{padding:0;border:none;background:var(--photo-bg);aspect-ratio:1;overflow:hidden;cursor:pointer;outline-offset:3px}
+.p-thumbs button img{width:100%;height:100%;object-fit:cover;opacity:.75;transition:opacity .2s}
+.p-thumbs button:hover img,.p-thumbs button[aria-current="true"] img{opacity:1}
+.p-thumbs button[aria-current="true"]{outline:1.5px solid var(--ink)}
+.p-info{grid-column:11/17;align-self:stretch;border-left:var(--rule);margin-left:-12px;padding-left:12px;display:grid;grid-template-columns:subgrid}
+.p-info-inner{grid-column:2/7;position:sticky;top:calc(var(--header-h) + var(--s4));display:flex;flex-direction:column;gap:var(--s4);padding:var(--s5) 0}
+.p-info h1{font-family:'Marcellus',serif;font-weight:400;font-size:clamp(44px,4.4vw,68px);line-height:1}
+.p-info .price{font-size:26px;margin-top:14px;display:block}
+.p-info .body{max-width:38ch}
+.specs{border-top:var(--rule)}
+.specs div{display:flex;justify-content:space-between;gap:var(--s3);padding:14px 0;border-bottom:var(--rule);font-size:17px}
+.specs dt{letter-spacing:.04em}
+.specs dd{text-align:right}
+.p-info .btn{height:60px;width:100%}
+.p-info .note{font-size:16px;line-height:1.5}
+.p-info .note a{border-bottom:1px solid var(--ink)}
+
+/* gallery: 1–9 | 10–16, same height */
+.gallery{padding:var(--s2) 0;border-bottom:var(--rule)}
+.gallery .ph:first-child{grid-column:1/10;aspect-ratio:16/11}
+.gallery .ph:last-child{grid-column:10/17}
+
+/* related: text from 2, photo 8–16 */
+.related{margin-top:var(--s6);border-top:var(--rule);border-bottom:var(--rule);align-items:center}
+.related-text{grid-column:2/7;display:flex;flex-direction:column;gap:var(--s3);padding:var(--s5) 0}
+.related-text .body{max-width:36ch}
+.related-text .ulink{align-self:flex-start;font-size:15px;letter-spacing:.06em}
+.related .ph{grid-column:8/17;aspect-ratio:16/10;align-self:stretch}
+.product-page .footer{margin-top:var(--s6)}
+
+/* =========================================================
+   PHONES (≤ 820px)
+   ========================================================= */
+@media (max-width:820px){
+  :root{--margin:16px;--header-h:0px}
+  .page{padding:0 var(--margin)}
+  .g16{display:block}
+
+  .hdr{position:relative;padding-top:12px}
+  .hdr-top{display:flex;flex-wrap:wrap;min-height:0}
+  .hdr-logo{padding:14px 0 10px;flex:1 1 100%}
+  .hdr-right{display:flex;gap:28px;flex:1 1 100%;border-left:none;border-top:var(--rule);margin:0;padding:12px 0}
+  .hdr-nav{display:flex;flex-wrap:wrap;gap:8px 28px;padding:14px 0}
+
+  .hero{height:auto;min-height:0;overflow:visible;background:none}
+  .hero-media{position:relative;inset:auto;aspect-ratio:4/3;overflow:hidden;background:#d8d2cc}
+  .hero-track img{object-position:72% 50%}
+  .hero-text{position:static;padding-top:32px}
+  .hero-copy{gap:var(--s3)}
+  .hero-cap{display:flex;gap:var(--s2)}
+  .hero-cap .c2{flex:1}
+
+  .section{padding-top:var(--s6)}
+  .sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s1)}
+  .sec-head .meta{text-align:left}
+  .cards{display:flex;flex-direction:column;gap:var(--s5)}
+  .card{display:flex;flex-direction:column}
+  .card.narrow .ph{aspect-ratio:4/3;height:auto}
+
+  .about{margin-top:var(--s6)}
+  .about .ph{min-height:0;aspect-ratio:4/3}
+  .about-text{padding:var(--s5) var(--s3)}
+
+  .contact{padding:var(--s6) 0;display:flex;flex-direction:column}
+
+  .foot-cols{display:flex;flex-direction:column}
+
+  .p-photos{padding:var(--s2) 0}
+  .p-info{display:block;border-left:none;border-top:var(--rule);margin:0;padding:0}
+  .p-info-inner{position:static;padding:var(--s4) 0}
+  .gallery{display:flex;flex-direction:column;gap:var(--s2)}
+  .gallery .ph:last-child{aspect-ratio:1}
+  .related{display:flex;flex-direction:column-reverse;align-items:stretch}
+  .related-text{padding:var(--s4) 0}
+}
+
+/* =========================================================
+   POSTER FRAMES: every screen is one composed frame
+   ========================================================= */
+/* Snapping is off. To try it again, add: html{scroll-snap-type:y proximity} */
+
+html{scroll-padding-top:var(--header-h)}
+.frame{min-height:calc(100vh - var(--header-h));scroll-snap-align:start}
+.hero-wrap.frame,#instruments.frame,.contact-frame,.p-frame,.end-frame{display:flex;flex-direction:column}
+
+/* writing in the side margins */
+.margin-text{position:fixed;top:calc(var(--header-h) + var(--s3));bottom:var(--s3);width:var(--margin);display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:40}
+.margin-text span{writing-mode:vertical-rl;font-size:11px;letter-spacing:.14em;white-space:nowrap}
+.margin-text.left{left:0}
+.margin-text.left span{transform:rotate(180deg)}
+.margin-text.right{right:0}
+
+/* home: hero fills its frame */
+.hero-wrap.frame .hero{flex:1;height:auto;min-height:0}
+
+/* home: one giant word, compact cards */
+#instruments.frame{padding-top:var(--s4)}
+#instruments .sec-head{align-items:end;padding-bottom:var(--s3)}
+#instruments .sec-head .h2{grid-column:2/13;font-size:clamp(64px,9.2vw,150px);line-height:.85;letter-spacing:-.01em}
+#instruments .sec-head .meta{grid-column:13/17;align-self:end}
+#instruments .cards{flex:1;padding:var(--s3) 0 var(--s4);row-gap:14px}
+#instruments .card .ph{aspect-ratio:3/2}
+#instruments .card.narrow .ph{aspect-ratio:auto}
+#instruments .card p{font-size:16px;max-width:36ch}
+#instruments .card-title h3{font-size:30px}
+#instruments .card-title .price{font-size:18px}
+
+/* home: blue field fills the frame */
+.about.frame{margin-top:0}
+.about.frame .ph{min-height:0}
+.about.frame .lead{font-size:clamp(34px,3.6vw,58px);line-height:1.1}
+
+/* home: contact, with the email address as the giant element, then the footer */
+.contact-frame .contact{flex:1;padding:var(--s5) 0;align-content:space-between;row-gap:var(--s5)}
+.contact-frame .form{grid-row:span 2}
+.contact-mail{grid-column:2/17;font-family:'Marcellus',serif;font-size:clamp(44px,6.6vw,108px);line-height:1;letter-spacing:-.01em}
+
+/* product pages: photos+details / gallery / related+footer */
+.p-frame .product{flex:1}
+.gallery.frame{grid-template-rows:1fr;align-items:stretch}
+.gallery.frame .ph:first-child,.gallery.frame .ph:last-child{aspect-ratio:auto}
+.end-frame{justify-content:space-between}
+.end-frame .related{margin-top:var(--s5)}
+
+/* tablet landscape: keep the Instruments frame on one screen */
+@media (max-width:1240px) and (min-width:821px){
+  #instruments .card p{display:none}
+}
+/* tablet portrait + phones: frames grow with their content, no snapping */
+@media (max-width:820px){
+  html{scroll-snap-type:none}
+  :root{--margin:28px}
+  .frame{min-height:0}
+  .hero-wrap.frame,#instruments.frame,.contact-frame,.p-frame,.end-frame{display:block}
+  #instruments .sec-head .h2{font-size:12.4vw;line-height:.9}
+  .contact-mail{font-size:clamp(30px,8.4vw,64px);word-break:break-all;display:block;margin:var(--s3) 0}
+  .gallery.frame .ph:first-child{aspect-ratio:16/11}
+  .gallery.frame .ph:last-child{aspect-ratio:1}
+}
+/* phones: margins too thin for side text */
+@media (max-width:560px){
+  :root{--margin:16px}
+  .margin-text{display:none}
+}
+
+/* =========================================================
+   FOOTER AS A BLUE BLOCK (like About): white text, gold labels
+   ========================================================= */
+.footer{background:var(--ink);color:#fff;border-top:none;padding-bottom:var(--s4)}
+.footer a:hover{color:var(--gold)}
+.footer .label{color:var(--gold)}
+.foot-cols{padding:var(--s6) 0 var(--s5)}
+.foot-copy{border-top:1px solid rgba(255,255,255,.35)}
+.contact-frame .contact{padding-bottom:var(--s6)}
+@media (max-width:820px){
+  .footer{padding:0 var(--s3) var(--s4)}
+  .foot-cols{padding:var(--s5) 0 var(--s4)}
+}
+
+/* =========================================================
+   HOUSE OF LEAVES — THE RAGAS
+   ========================================================= */
+.ragas{padding-top:var(--s5);border-bottom:var(--rule)}
+.ragas-head{align-items:end;padding-bottom:var(--s4);border-bottom:var(--rule)}
+.ragas-head .h2{grid-column:2/10;font-size:clamp(56px,7vw,120px);line-height:.85}
+.ragas-head .ragas-intro{grid-column:10/17;display:flex;flex-direction:column;gap:var(--s3)}
+.ragas-head .body{max-width:44ch}
+.ragas-key{list-style:none;display:flex;flex-direction:column;gap:10px;line-height:1.5}
+.ragas-key li{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ragas-key .ring{flex:none}
+.key-notes{display:inline-flex;gap:6px;min-width:28px;font-size:13px;letter-spacing:.04em}
+.ragas-list{list-style:none;row-gap:var(--s5);padding:var(--s5) 0}
+.ragas-list li{grid-column:span 3;display:flex;flex-direction:column;gap:10px;border-top:var(--rule);padding-top:var(--s2)}
+.ragas-list li:nth-child(5n+1){grid-column:2/5}
+.ragas-list h3{font-family:'Marcellus',serif;font-weight:400;font-size:28px;line-height:1;display:flex;align-items:center;gap:10px}
+.raga-body{display:flex;gap:var(--s2);align-items:flex-start}
+.raga-body>div{display:flex;flex-direction:column;gap:10px;min-width:0}
+.ring{flex:none;display:block}
+.ring .on{fill:var(--ink)}
+.ring .off{fill:none;stroke:var(--ink);stroke-width:.8;opacity:.45}
+.pie{flex:none;display:inline-block;vertical-align:middle}
+.pie-o{fill:none;stroke:var(--ink);stroke-width:1.2}
+.pie-f{fill:var(--ink)}
+.ragas-list p{font-size:15px;line-height:1.45;color:var(--ink-soft)}
+.ragas-list .notes{font-size:14px;letter-spacing:.02em;color:var(--ink);word-spacing:.05em;white-space:nowrap}
+.ragas-list u{text-underline-offset:3px;text-decoration-thickness:1.5px}
+.tivra{position:relative}
+.tivra::before{content:"";position:absolute;left:50%;top:-5px;width:1.5px;height:6px;background:currentColor}
+@media (max-width:820px){
+  .ragas-head .body{margin-top:var(--s3)}
+  .ragas-list{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--s3)}
+  .ragas-list li,.ragas-list li:nth-child(5n+1){grid-column:auto}
+}
+/* ragas: narrower screens */
+.ragas-list li{min-width:0}
+@media (max-width:1100px){ .ragas-list .notes{white-space:normal} }
+@media (max-width:560px){ .ragas-list{grid-template-columns:1fr;row-gap:var(--s4)} }
